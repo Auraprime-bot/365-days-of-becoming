@@ -115,7 +115,7 @@ create table if not exists public.lesson_progress (
 
 create table if not exists public.member_messages (
   id uuid primary key default gen_random_uuid(),
-  sender_id uuid not null references auth.users(id) on delete cascade,
+  sender_id uuid not null references public.profiles(id) on delete cascade,
   subject text not null check (char_length(subject) between 1 and 120),
   message text not null check (char_length(message) between 1 and 3000),
   status text not null default 'unread' check (status in ('unread','read','replied')),
