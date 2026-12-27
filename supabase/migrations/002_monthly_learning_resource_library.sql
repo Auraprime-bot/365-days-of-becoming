@@ -13,7 +13,7 @@ Week 2 — Practical use: practise clear prompts, give useful context, request s
 Week 3 — Verification and responsibility: check claims against reliable sources; discuss bias, privacy, copyright and limitations.
 Week 4 — Build: create a small AI-assisted workflow such as a revision planner, research question organiser or meeting-notes template. Keep a human review step.
 
-Use the free introductory material first. Some platforms offer optional paid certificates or premium features; they are not required for this month.','Create a one-page guide showing one AI use case, the prompt you tested, how you checked the output, one limitation and your final improved result. Never enter passwords, private records or another person''s personal information into public AI tools.','[{"title":"Introduction to AI — Google AI Essentials","url":"https://www.youtube.com/watch?v=bknUn7yMwNI","description":"Beginner introduction to AI, machine learning and generative AI.","type":"video","free":true}]'::jsonb,'[{"title":"AI Fluency — OpenLearn / Microsoft","url":"https://www.open.edu/openlearn/digital-computing/ai-fluency","description":"Free introductory course covering AI fundamentals, generative AI and responsible use; about five hours.","type":"course","free":true},{"title":"Elements of AI","url":"https://www.elementsofai.com/","description":"Free self-paced introduction to the concepts and implications of artificial intelligence.","type":"course","free":true},{"title":"Google AI Skills","url":"https://ai.google/learn-ai-skills/","description":"Official Google AI learning resources; individual offerings state their own cost and level.","type":"website","free":true}]'::jsonb,'[{"title":"Google AI Experiments","url":"https://experiments.withgoogle.com/collection/ai","description":"Explore interactive demonstrations and experiments involving AI.","type":"interactive","free":true}]'::jsonb,true),
+Use the free introductory material first. Some platforms offer optional paid certificates or premium features; they are not required for this month.','Create a one-page guide showing one AI use case, the prompt you tested, how you checked the output, one limitation and your final improved result. Never enter passwords, private records or another person''s personal information into public AI tools.','[{"title":"Introduction to AI — Google AI Essentials","url":"https://www.youtube.com/watch?v=bknUn7yMwNI","description":"Beginner introduction to AI, machine learning and generative AI.","type":"video","free":true}]'::jsonb,'[{"title":"AI Fluency — OpenLearn / Microsoft","url":"https://www.open.edu/openlearn/digital-computing/ai-fluency","description":"Free introductory course covering AI fundamentals, generative AI and responsible use; about five hours.","type":"course","free":true},{"title":"Elements of AI","url":"https://www.elementsofai.com/","description":"Free self-paced introduction to the concepts and implications of artificial intelligence.","type":"course","free":true},{"title":"Grow with Google — AI Skills for Sub-Saharan Africa","url":"https://grow.google/intl/ssa-en/ai-skills/","description":"Regional learning hub with free AI basics, short videos and practical digital-skills material; some linked certificates are paid.","type":"website","free":true}]'::jsonb,'[{"title":"Google AI Experiments","url":"https://experiments.withgoogle.com/collection/ai","description":"Explore interactive demonstrations and experiments involving AI.","type":"interactive","free":true}]'::jsonb,true),
 ('month-02-graphic-design','February: Graphic Design',2,null,'Learn visual communication, layout, typography, colour and accessible design.','["Apply contrast, alignment, proximity and visual hierarchy.","Choose readable type and a consistent colour palette.","Create social graphics and a simple multi-page design.","Review designs for clarity, accessibility and originality."]'::jsonb,'FOUR-WEEK LEARNING PATH
 Week 1 — Design foundations: visual hierarchy, contrast, alignment, proximity, balance and whitespace.
 Week 2 — Typography and colour: font pairing, legibility, colour relationships and consistent palettes.
@@ -104,3 +104,22 @@ on conflict (slug) do update set
   practice_resources = excluded.practice_resources,
   published = excluded.published,
   updated_at = now();
+
+-- Keep the original Day 1 example aligned with the current Sub-Saharan Africa AI learning hub.
+update public.lessons
+set website_resources = (
+  select jsonb_agg(
+    case
+      when item.value->>'url' = 'https://grow.google/intl/ssa-en/ai-skills/'
+      then item.value || jsonb_build_object(
+        'title', 'Grow with Google — AI Skills for Sub-Saharan Africa',
+        'description', 'Regional learning hub with free AI basics, short videos and practical digital-skills material; some linked certificates are paid.'
+      )
+      else item.value
+    end
+    order by item.ordinality
+  )
+  from jsonb_array_elements(public.lessons.website_resources) with ordinality as item(value, ordinality)
+)
+where slug = 'day-001-what-is-ai'
+  and website_resources @> '[{"url":"https://grow.google/intl/ssa-en/ai-skills/"}]'::jsonb;
