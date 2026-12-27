@@ -59,10 +59,17 @@ create table if not exists public.lessons (
   lesson_content text not null default '',
   activity text not null default '',
   resource_url text,
+  video_resources jsonb not null default '[]'::jsonb,
+  website_resources jsonb not null default '[]'::jsonb,
+  practice_resources jsonb not null default '[]'::jsonb,
   published boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.lessons add column if not exists video_resources jsonb not null default '[]'::jsonb;
+alter table public.lessons add column if not exists website_resources jsonb not null default '[]'::jsonb;
+alter table public.lessons add column if not exists practice_resources jsonb not null default '[]'::jsonb;
 
 create table if not exists public.quizzes (
   id uuid primary key default gen_random_uuid(),
@@ -272,7 +279,7 @@ grant execute on function public.submit_365_quiz(uuid, jsonb) to authenticated;
 
 -- Seed a first sample lesson and quiz. Admins can add the rest after setup.
 with lesson_row as (
-  insert into public.lessons(slug,title,month_number,day_number,summary,objectives,lesson_content,activity,published)
+  insert into public.lessons(slug,title,month_number,day_number,summary,objectives,lesson_content,activity,video_resources,website_resources,practice_resources,published)
   values (
     'day-001-what-is-ai',
     'Day 1: What is Artificial Intelligence?',
@@ -281,11 +288,14 @@ with lesson_row as (
     '["Define artificial intelligence in simple terms","Identify two everyday examples of AI","Explain one limitation of AI and why outputs should be checked"]'::jsonb,
     E'Artificial intelligence (AI) is a broad area of computing focused on building systems that perform tasks commonly associated with human intelligence, such as recognising patterns, understanding language, making predictions and generating content.\n\nAI is already used in maps, translation, recommendation systems, spam filters and writing assistants. Different AI systems work in different ways; not every automated tool is AI.\n\nAI can be useful, but it can also make mistakes, reflect bias or produce confident-sounding information that is not true. Treat AI as an assistant, not an unquestionable authority. Check important claims against reliable sources and never share private information unnecessarily.',
     E'Find one AI-powered feature you have encountered (for example, a map route suggestion or a translation tool). Write down what task it helps with and one thing a person should still check.',
+    '[{"title":"Introduction to Artificial Intelligence | Google AI Essentials","url":"https://www.youtube.com/watch?v=bknUn7yMwNI","description":"A beginner-friendly video introducing AI, machine learning and generative AI.","type":"video","free":true}]'::jsonb,
+    '[{"title":"Google AI Skills","url":"https://ai.google/learn-ai-skills/","description":"Official beginner resources, short courses and AI explainers from Google.","type":"website","free":true},{"title":"Elements of AI","url":"https://www.elementsofai.com/","description":"A free self-paced introduction to AI created by MinnaLearn and the University of Helsinki.","type":"course","free":true},{"title":"Grow with Google — Sub-Saharan Africa AI Skills","url":"https://grow.google/intl/ssa-en/ai-skills/","description":"AI learning resources and practical digital skills for learners in Sub-Saharan Africa.","type":"website","free":true}]'::jsonb,
+    '[{"title":"Google AI Experiments","url":"https://experiments.withgoogle.com/collection/ai","description":"Explore interactive demonstrations that make AI concepts easier to understand.","type":"interactive","free":true}]'::jsonb,
     true
   )
   on conflict (slug) do update set
     title=excluded.title, summary=excluded.summary, objectives=excluded.objectives,
-    lesson_content=excluded.lesson_content, activity=excluded.activity, published=true
+    lesson_content=excluded.lesson_content, activity=excluded.activity, video_resources=excluded.video_resources, website_resources=excluded.website_resources, practice_resources=excluded.practice_resources, published=true
   returning id
 ),
 quiz_row as (
