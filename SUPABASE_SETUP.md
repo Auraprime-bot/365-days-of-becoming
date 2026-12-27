@@ -6,7 +6,8 @@ A lightweight learning community for the 2027 journey. The public site is hosted
 
 - Member registration and sign-in (email/password).
 - Guided lesson pages loaded from Supabase.
-- A first sample lesson and five-question knowledge check for January's AI literacy theme, with a curated video, official learning websites and an interactive practice resource.
+- A first sample lesson and five-question knowledge check for January's AI literacy theme.
+- Twelve published monthly guided pathways covering all roadmap themes, each with objectives, a four-week learning sequence, a practical activity and curated video / reading / practice links where suitable.
 - Automatic quiz marking inside a protected PostgreSQL function. Correct answers are stored in a non-exposed schema and are not sent to the browser before submission.
 - Private quiz score history and lesson completion records.
 - A private member-to-admin message inbox.
@@ -15,12 +16,13 @@ A lightweight learning community for the 2027 journey. The public site is hosted
 
 1. Open the Supabase project at `https://supabase.com/dashboard/project/idyywtvydrlyxdpbhttf`.
 2. Open **SQL Editor** and create a new query.
-3. Copy and run the complete file `supabase/migrations/001_initial_learning_platform.sql`.
-4. In **Authentication → URL Configuration**, add the live site URL to the allowed redirect URLs:
+3. Copy and run the complete file `supabase/migrations/001_initial_learning_platform.sql` once.
+4. Then run `supabase/migrations/002_monthly_learning_resource_library.sql` to add the twelve monthly guided pathways. This second migration is safe to re-run because it upserts the monthly lessons by stable slug. Do not re-run the first migration as a substitute.
+5. In **Authentication → URL Configuration**, add the live site URL to the allowed redirect URLs:
    `https://auraprime-bot.github.io/365-days-of-becoming/`
-5. In **Authentication → Providers → Email**, keep email/password enabled. For public sign-ups, email confirmation is recommended. Configure a custom SMTP provider before relying on high-volume email delivery; the default service has sending limits.
-6. Create your own member account on the website. Confirm the email if Supabase asks you to.
-7. In the Supabase SQL Editor, grant your account the administrator role by running the following statement after replacing the email address:
+6. In **Authentication → Providers → Email**, keep email/password enabled. For public sign-ups, email confirmation is recommended. Configure a custom SMTP provider before relying on high-volume email delivery; the default service has sending limits.
+7. Create your own member account on the website. Confirm the email if Supabase asks you to.
+8. In the Supabase SQL Editor, grant your account the administrator role by running the following statement after replacing the email address:
    ```sql
    update public.profiles
    set role = 'admin'
@@ -29,7 +31,7 @@ A lightweight learning community for the 2027 journey. The public site is hosted
      where email = 'YOUR_LOGIN_EMAIL'
    );
    ```
-8. Sign out and sign back in so the site reloads your admin role.
+9. Sign out and sign back in so the site reloads your admin role.
 
 ## Important security notes
 
@@ -41,13 +43,13 @@ A lightweight learning community for the 2027 journey. The public site is hosted
 
 ## Publishing additional lessons and quizzes
 
-The first migration seeds one example lesson and quiz. Additional content should be created by an administrator in Supabase using the same structure:
+The first migration seeds the Day 1 example lesson and quiz. The second migration adds one guided pathway for each of the twelve monthly themes. These are monthly starter guides, not a complete 365-day daily curriculum. Additional daily content and quizzes can be created by an administrator in Supabase using the same structure:
 - Add a row to `public.lessons` with `published = false` while drafting; set it to `true` only after reviewing it. Attach resource links in `video_resources`, `website_resources` and `practice_resources` as JSON arrays. Each item should include a title, HTTPS URL, short description, type and whether it is free.
 - Add its quiz in `public.quizzes`, then questions in `public.quiz_questions`.
 - Add each correct answer and explanation to `private.quiz_answer_keys` using the matching question UUID.
 - Publish the quiz only after all questions and answer keys are ready.
 
-Do not put correct answers in the public `quiz_questions` table or in frontend code. Resource links are opened in a new tab; use official, age-appropriate, beginner-friendly resources and check links and pricing before publishing.
+Do not put correct answers in the public `quiz_questions` table or in frontend code. Resource links are opened in a new tab. The monthly collection prioritises official providers, universities and established educational organisations. Some tools have free-plan limits, optional paid features or paid certificates; the learning pathway does not require purchases. Ghana-specific notes are included where relevant. Recheck availability, pricing, eligibility and links periodically because providers can change them.
 
 ## Local development
 
