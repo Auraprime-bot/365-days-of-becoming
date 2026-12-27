@@ -6,7 +6,7 @@ A lightweight learning community for the 2027 journey. The public site is hosted
 
 - Member registration and sign-in (email/password).
 - Guided lesson pages loaded from Supabase.
-- A first sample lesson and five-question knowledge check for January's AI literacy theme.
+- A first sample lesson and five-question knowledge check for January's AI literacy theme, with a curated video, official learning websites and an interactive practice resource.
 - Automatic quiz marking inside a protected PostgreSQL function. Correct answers are stored in a non-exposed schema and are not sent to the browser before submission.
 - Private quiz score history and lesson completion records.
 - A private member-to-admin message inbox.
@@ -42,12 +42,12 @@ A lightweight learning community for the 2027 journey. The public site is hosted
 ## Publishing additional lessons and quizzes
 
 The first migration seeds one example lesson and quiz. Additional content should be created by an administrator in Supabase using the same structure:
-- Add a row to `public.lessons` with `published = false` while drafting; set it to `true` only after reviewing it.
+- Add a row to `public.lessons` with `published = false` while drafting; set it to `true` only after reviewing it. Attach resource links in `video_resources`, `website_resources` and `practice_resources` as JSON arrays. Each item should include a title, HTTPS URL, short description, type and whether it is free.
 - Add its quiz in `public.quizzes`, then questions in `public.quiz_questions`.
 - Add each correct answer and explanation to `private.quiz_answer_keys` using the matching question UUID.
 - Publish the quiz only after all questions and answer keys are ready.
 
-Do not put correct answers in the public `quiz_questions` table or in frontend code.
+Do not put correct answers in the public `quiz_questions` table or in frontend code. Resource links are opened in a new tab; use official, age-appropriate, beginner-friendly resources and check links and pricing before publishing.
 
 ## Local development
 
