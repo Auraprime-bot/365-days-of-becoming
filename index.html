@@ -17,7 +17,10 @@ section{padding:5rem 0}.section-head{text-align:center;max-width:680px;margin:0 
 #spanish{background:#e9dfd0}.phrase{font:clamp(1.6rem,5vw,2.5rem) Georgia,serif;color:var(--brown);text-align:center;margin:1rem}.translation{text-align:center;color:var(--muted)}.center{text-align:center}.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}.day{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:1rem}.day strong{color:var(--clay)}.day p{margin:.35rem 0;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.form-grid label{display:block;font-weight:650;font-size:.9rem}.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);margin-top:.35rem}.form-grid .full{grid-column:1/-1}#output{white-space:pre-wrap;background:#f5efe5;padding:1rem;border-radius:12px;margin-top:1rem;display:none}footer{text-align:center;padding:2rem 1rem;background:#302820;color:#f5efe5}footer a{color:#f2d7ae}.note{font-size:.85rem;color:var(--muted)}
 @media(max-width:600px){section{padding:3.5rem 0}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+
+/* Member learning portal */
+.portal{background:#eee5d8}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.portal-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.2rem}.portal-card h3{font:1.35rem Georgia,serif;margin:.2rem 0 .6rem}.portal-card p{color:var(--muted)}.portal-form{display:grid;gap:.8rem}.portal-form label{font-weight:650;font-size:.9rem}.portal-form input,.portal-form textarea{display:block;width:100%;padding:.8rem;border:1px solid var(--line);border-radius:10px;margin-top:.3rem;font:inherit}.portal-form textarea{min-height:110px}.portal-status{padding:.8rem 1rem;border-radius:10px;background:#f5efe5;color:var(--brown);margin:.8rem 0}.portal-status.error{background:#f8e7e2;color:#8a382b}.portal-status:empty{display:none}.portal-list{display:grid;gap:.8rem}.portal-item{padding:1rem;border:1px solid var(--line);border-radius:12px;background:#fffdf8}.portal-item h4{margin:0 0 .3rem;font:1.15rem Georgia,serif}.portal-item small{color:var(--muted)}.portal-item button{margin-top:.6rem}.portal-hidden{display:none!important}.quiz-question{padding:1rem;border:1px solid var(--line);border-radius:12px;margin:.8rem 0;background:#fffdf8}.quiz-question label{display:block;padding:.35rem 0;font-weight:400}.quiz-feedback{padding:.8rem;border-radius:10px;margin:.6rem 0;background:#f0eadf}.portal-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.portal-tabs button{border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;background:transparent;color:var(--brown)}.portal-tabs button.active{background:var(--brown);color:white}
+\n</style>
 </head>
 <body>
 <header id="home">
@@ -35,7 +38,35 @@ section{padding:5rem 0}.section-head{text-align:center;max-width:680px;margin:0 
 <section id="spanish"><div class="wrap"><div class="section-head"><div class="eyebrow">A year-long companion</div><h2>¡Hola! Let's learn Spanish.</h2><p>A beginner-friendly language journey. Try a little every day, and build confidence one phrase at a time.</p></div><div class="panel center"><div class="eyebrow">Today's practice</div><div class="phrase" id="phrase">¡Hola! ¿Cómo estás?</div><div class="translation" id="translation">Hello! How are you?</div><div class="actions"><button class="btn" id="nextPhrase" type="button">Next phrase ↗</button><a class="btn alt" href="https://www.duolingo.com/" target="_blank" rel="noopener">Practice on Duolingo ↗</a></div><p class="note">Duolingo is an optional independent resource; this page is not connected to or tracking your Duolingo account.</p></div></div></section>
 <section id="weekly"><div class="wrap"><div class="section-head"><div class="eyebrow">Your weekly rhythm</div><h2>Small steps, every week.</h2><p>Tap a day to reveal its suggested activity.</p></div><div class="week" id="week"></div></div></section>
 <section id="checkin"><div class="wrap"><div class="section-head"><div class="eyebrow">Pause and notice</div><h2>Your progress check-in</h2><p>Reflect on what you are learning and choose one next step. Your answers stay in this browser and are not sent to a server.</p></div><div class="panel"><form id="checkForm" class="form-grid"><label>Your name or nickname<input id="person" maxlength="60" placeholder="Optional"></label><label>Week<input id="weekno" maxlength="30" placeholder="e.g. Week 1"></label><label class="full">What did you learn?<textarea id="learned" rows="3" maxlength="500" placeholder="A new idea, skill or discovery..."></textarea></label><label class="full">What will you try next?<textarea id="next" rows="3" maxlength="500" placeholder="One small action..."></textarea></label><div class="full"><button class="btn" type="submit">Create my check-in</button></div></form><div id="output"></div><div class="actions" id="copyActions" hidden><button class="btn" id="copy" type="button">Copy check-in</button></div></div></div></section>
-</main>
+
+<section id="learning-portal" class="portal">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">Your learning space</div><h2>Learn. Practise. Track your progress.</h2><p>Create a free member account to follow guided lessons, complete knowledge checks, review your scores and send a message to the project team.</p></div>
+  <div id="portalStatus" class="portal-status" role="status" aria-live="polite"></div>
+  <div id="authPanel" class="portal-grid">
+   <div class="portal-card"><h3>Create your account</h3><p>Use an email address and a password. Choose a display name; you do not need to share your phone number or home address.</p>
+    <form id="signupForm" class="portal-form"><label>Display name<input id="signupName" maxlength="60" required autocomplete="nickname"></label><label>Email address<input id="signupEmail" type="email" required autocomplete="email"></label><label>Password<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn" type="submit">Create account</button></form>
+   </div>
+   <div class="portal-card"><h3>Welcome back</h3><p>Sign in to continue your learning journey.</p>
+    <form id="loginForm" class="portal-form"><label>Email address<input id="loginEmail" type="email" required autocomplete="email"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in</button></form>
+   </div>
+  </div>
+  <div id="memberPanel" class="portal-hidden">
+   <div class="portal-card">
+    <div class="eyebrow">Member dashboard</div><h3 id="memberGreeting">Welcome</h3>
+    <p>Lessons and quizzes are available below. Your quiz attempts and lesson progress are saved to your account.</p>
+    <button id="signOutBtn" class="btn alt" type="button">Sign out</button>
+   </div>
+   <div class="portal-tabs"><button class="active" data-tab="lessonsTab" type="button">Guided lessons</button><button data-tab="scoresTab" type="button">My scores</button><button data-tab="messageTab" type="button">Message the team</button><button id="adminTabButton" data-tab="adminTab" type="button" class="portal-hidden">Admin inbox</button></div>
+   <div id="lessonsTab" class="portal-card"><h3>Learning guides</h3><p>Choose a published lesson to see its objectives, explanation and practical activity.</p><div id="lessonList" class="portal-list">Loading lessons…</div><div id="lessonDetail" class="portal-hidden"></div></div>
+   <div id="scoresTab" class="portal-card portal-hidden"><h3>My quiz scores</h3><div id="scoreList" class="portal-list">Loading scores…</div></div>
+   <div id="messageTab" class="portal-card portal-hidden"><h3>Send a private message</h3><p>Messages are visible to you and the project administrators, not other members. Please avoid sharing passwords or sensitive personal information.</p>
+    <form id="messageForm" class="portal-form"><label>Subject<input id="messageSubject" maxlength="120" required></label><label>Your message<textarea id="messageBody" maxlength="3000" required></textarea></label><button class="btn" type="submit">Send message</button></form>
+   </div>
+   <div id="adminTab" class="portal-card portal-hidden"><h3>Private member inbox</h3><p>Only accounts assigned the admin role can view this inbox.</p><div id="adminMessages" class="portal-list">Loading inbox…</div></div>
+  </div>
+ </div>
+</section>\n</main>
 <footer><p><strong>365 Days of Becoming</strong></p><p>One year. One journey. Endless possibilities.</p><p><a href="https://whatsapp.com/channel/0029VbEQ2o8HgZWhvsp9BG2I" target="_blank" rel="noopener">Join the WhatsApp channel</a></p><p class="note">Made for curious minds and everyday progress.</p></footer>
 <script>
 const months=[
@@ -61,5 +92,142 @@ document.getElementById('week').innerHTML=days.map(d=>'<details class="day"><sum
 document.getElementById('checkForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim()||'Not provided';const result='365 DAYS OF BECOMING — PROGRESS CHECK-IN\nName: '+v('person')+'\nWeek: '+v('weekno')+'\n\nWhat I learned:\n'+v('learned')+'\n\nMy next step:\n'+v('next');document.getElementById('output').textContent=result;document.getElementById('output').style.display='block';document.getElementById('copyActions').hidden=false;});
 document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('output').textContent;try{await navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Copied ✓';}catch(e){document.getElementById('copy').textContent='Select and copy the text above';}});
 </script>
-</body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://idyywtvydrlyxdpbhttf.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XqprlOBLNIKieuP6dm-m8Q_S5KfwIeZ";
+  const statusEl = document.getElementById("portalStatus");
+  const authPanel = document.getElementById("authPanel");
+  const memberPanel = document.getElementById("memberPanel");
+  const $ = (id) => document.getElementById(id);
+  let client = null, currentUser = null, currentProfile = null;
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function status(message, isError=false) {
+    statusEl.textContent = message || "";
+    statusEl.classList.toggle("error", Boolean(isError));
+  }
+  function showMember(signedIn) {
+    authPanel.classList.toggle("portal-hidden", signedIn);
+    memberPanel.classList.toggle("portal-hidden", !signedIn);
+  }
+  function showTab(tabId) {
+    document.querySelectorAll(".portal-tabs [data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    ["lessonsTab","scoresTab","messageTab","adminTab"].forEach(id => $(id).classList.toggle("portal-hidden", id !== tabId));
+  }
+  document.querySelectorAll(".portal-tabs [data-tab]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+  async function loadDashboard() {
+    if (!currentUser) return;
+    showMember(true);
+    const {data: profile} = await client.from("profiles").select("display_name,role").eq("id", currentUser.id).maybeSingle();
+    currentProfile = profile || {display_name: currentUser.user_metadata?.display_name || "Member", role:"member"};
+    $("memberGreeting").textContent = "Welcome, " + currentProfile.display_name;
+    $("adminTabButton").classList.toggle("portal-hidden", currentProfile.role !== "admin");
+    await Promise.all([loadLessons(), loadScores()]);
+    if (currentProfile.role === "admin") await loadAdminMessages();
+  }
+
+  async function loadLessons() {
+    const {data, error} = await client.from("lessons").select("id,slug,title,month_number,day_number,summary,objectives,lesson_content,activity,resource_url").eq("published",true).order("month_number").order("day_number");
+    if (error) { $("lessonList").textContent = "Could not load lessons: " + error.message; return; }
+    if (!data?.length) { $("lessonList").textContent = "No lessons have been published yet. Check back soon."; return; }
+    $("lessonList").innerHTML = data.map(l => `<article class="portal-item"><small>Month ${l.month_number}${l.day_number ? " · Day " + l.day_number : ""}</small><h4>${escapeHtml(l.title)}</h4><p>${escapeHtml(l.summary)}</p><button class="btn alt" type="button" data-lesson="${l.id}">Open learning guide</button></article>`).join("");
+    $("lessonList").querySelectorAll("[data-lesson]").forEach(b => b.addEventListener("click", () => openLesson(data.find(l => l.id === b.dataset.lesson))));
+  }
+
+  async function openLesson(lesson) {
+    if (!lesson) return;
+    const detail = $("lessonDetail");
+    detail.classList.remove("portal-hidden");
+    const objectives = Array.isArray(lesson.objectives) ? lesson.objectives : [];
+    detail.innerHTML = `<div class="portal-item"><small>Guided lesson</small><h3>${escapeHtml(lesson.title)}</h3><h4>By the end, you should be able to:</h4><ul>${objectives.map(o => "<li>"+escapeHtml(o)+"</li>").join("")}</ul><h4>Lesson guide</h4><p style="white-space:pre-line">${escapeHtml(lesson.lesson_content)}</p><h4>Try this activity</h4><p style="white-space:pre-line">${escapeHtml(lesson.activity)}</p>${lesson.resource_url ? '<p><a target="_blank" rel="noopener" href="'+escapeHtml(lesson.resource_url)+'">Open the recommended resource ↗</a></p>' : ""}<button class="btn" id="completeLessonBtn" type="button">Mark lesson complete</button><div id="lessonQuizArea"></div></div>`;
+    $("completeLessonBtn").addEventListener("click", async () => {
+      const {error} = await client.from("lesson_progress").upsert({user_id:currentUser.id,lesson_id:lesson.id,status:"completed",updated_at:new Date().toISOString()},{onConflict:"user_id,lesson_id"});
+      status(error ? "Could not save progress: "+error.message : "Lesson marked complete. Well done!");
+    });
+    const {data: quizzes, error} = await client.from("quizzes").select("id,title,instructions").eq("lesson_id",lesson.id).eq("published",true);
+    if (error) { $("lessonQuizArea").textContent = "Quiz could not be loaded."; return; }
+    if (!quizzes?.length) { $("lessonQuizArea").innerHTML = "<p class='note'>No quiz is attached to this lesson yet.</p>"; return; }
+    for (const quiz of quizzes) await renderQuiz(quiz);
+    detail.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  async function renderQuiz(quiz) {
+    const area = $("lessonQuizArea");
+    const {data: questions,error} = await client.from("quiz_questions").select("id,question_text,options,points,position").eq("quiz_id",quiz.id).order("position");
+    if (error || !questions?.length) { area.insertAdjacentHTML("beforeend","<p>Quiz questions are not available yet.</p>"); return; }
+    const formId = "quiz-" + quiz.id;
+    const questionMarkup = questions.map((q,i) => {
+      const options = q.options && typeof q.options === "object" ? q.options : {};
+      return `<fieldset class="quiz-question"><legend><strong>${i+1}. ${escapeHtml(q.question_text)}</strong> <small>(${q.points} point${q.points===1?"":"s"})</small></legend>${Object.entries(options).map(([key,label]) => `<label><input type="radio" name="${q.id}" value="${escapeHtml(key)}" required> ${escapeHtml(key)}. ${escapeHtml(label)}</label>`).join("")}</fieldset>`;
+    }).join("");
+    area.insertAdjacentHTML("beforeend",`<div class="portal-item"><h4>${escapeHtml(quiz.title)}</h4><p>${escapeHtml(quiz.instructions)}</p><form id="${formId}">${questionMarkup}<button class="btn" type="submit">Submit answers</button></form><div id="${formId}-result"></div></div>`);
+    $(formId).addEventListener("submit", async e => {
+      e.preventDefault();
+      const answers = {};
+      questions.forEach(q => { const selected = $(formId).querySelector('input[name="'+q.id+'"]:checked'); if (selected) answers[q.id] = selected.value; });
+      const button = $(formId).querySelector('button[type="submit"]'); button.disabled = true; button.textContent = "Marking…";
+      const {data,error} = await client.rpc("submit_365_quiz",{p_quiz_id:quiz.id,p_answers:answers});
+      button.disabled = false; button.textContent = "Submit answers";
+      if (error) { $(formId+"-result").innerHTML = '<div class="portal-status error">'+escapeHtml(error.message)+'</div>'; return; }
+      const feedback = data.feedback || [];
+      $(formId+"-result").innerHTML = `<div class="portal-status"><strong>Your score: ${data.score}/${data.max_score} (${data.percentage}%)</strong></div>` + feedback.map((f,i)=>`<div class="quiz-feedback"><strong>${i+1}. ${f.is_correct ? "Correct" : "Not quite"}</strong><p>${escapeHtml(f.explanation)}</p></div>`).join("");
+      await loadScores();
+    });
+  }
+
+  async function loadScores() {
+    const {data,error} = await client.from("quiz_attempts").select("id,score,max_score,submitted_at,quizzes(title)").eq("user_id",currentUser.id).order("submitted_at",{ascending:false}).limit(30);
+    if (error) { $("scoreList").textContent = "Could not load scores: "+error.message; return; }
+    if (!data?.length) { $("scoreList").textContent = "Your completed quiz scores will appear here."; return; }
+    $("scoreList").innerHTML = data.map(a => `<article class="portal-item"><h4>${escapeHtml(a.quizzes?.title || "Knowledge check")}</h4><strong>${a.score}/${a.max_score} points</strong><br><small>${new Date(a.submitted_at).toLocaleString()}</small></article>`).join("");
+  }
+
+  async function loadAdminMessages() {
+    const {data,error} = await client.from("member_messages").select("id,subject,message,status,created_at,profiles(display_name)").order("created_at",{ascending:false}).limit(100);
+    if (error) { $("adminMessages").textContent = "Inbox unavailable: "+error.message; return; }
+    if (!data?.length) { $("adminMessages").textContent = "No messages yet."; return; }
+    $("adminMessages").innerHTML = data.map(m => `<article class="portal-item"><small>${escapeHtml(m.profiles?.display_name || "Member")} · ${new Date(m.created_at).toLocaleString()} · ${escapeHtml(m.status)}</small><h4>${escapeHtml(m.subject)}</h4><p style="white-space:pre-line">${escapeHtml(m.message)}</p></article>`).join("");
+  }
+
+  $("signupForm").addEventListener("submit", async e => {
+    e.preventDefault(); status("Creating your account…");
+    const {data,error} = await client.auth.signUp({email:$("signupEmail").value.trim(),password:$("signupPassword").value,options:{data:{display_name:$("signupName").value.trim()}}});
+    if (error) { status(error.message,true); return; }
+    if (!data.session) status("Account created. Check your email for the confirmation link, then return here to sign in.");
+    else { currentUser=data.user; status("Account created successfully."); await loadDashboard(); }
+  });
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault(); status("Signing in…");
+    const {data,error} = await client.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+    if (error) { status(error.message,true); return; }
+    currentUser=data.user; status("Signed in."); await loadDashboard();
+  });
+  $("signOutBtn").addEventListener("click", async () => { await client.auth.signOut(); currentUser=null; currentProfile=null; showMember(false); status("You have signed out."); });
+  $("messageForm").addEventListener("submit", async e => {
+    e.preventDefault(); const subject=$("messageSubject").value.trim(), message=$("messageBody").value.trim();
+    const {error} = await client.from("member_messages").insert({sender_id:currentUser.id,subject,message});
+    if (error) { status("Message not sent: "+error.message,true); return; }
+    $("messageForm").reset(); status("Your message has been sent privately to the project team.");
+  });
+
+  if (!window.supabase?.createClient) { status("The account service could not load. Please refresh and try again.",true); return; }
+  client = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  client.auth.getSession().then(async ({data,error}) => {
+    if (error) status(error.message,true);
+    currentUser=data.session?.user || null;
+    showMember(Boolean(currentUser));
+    if (currentUser) await loadDashboard();
+  });
+  client.auth.onAuthStateChange((_event,session) => {
+    currentUser=session?.user || null;
+    if (!currentUser) showMember(false);
+  });
+})();
+</script>\n</body>
 </html>
