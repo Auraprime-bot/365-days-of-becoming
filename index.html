@@ -20,7 +20,8 @@ section{padding:5rem 0}.section-head{text-align:center;max-width:680px;margin:0 
 
 /* Member learning portal */
 .portal{background:#eee5d8}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.portal-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.2rem}.portal-card h3{font:1.35rem Georgia,serif;margin:.2rem 0 .6rem}.portal-card p{color:var(--muted)}.portal-form{display:grid;gap:.8rem}.portal-form label{font-weight:650;font-size:.9rem}.portal-form input,.portal-form textarea{display:block;width:100%;padding:.8rem;border:1px solid var(--line);border-radius:10px;margin-top:.3rem;font:inherit}.portal-form textarea{min-height:110px}.portal-status{padding:.8rem 1rem;border-radius:10px;background:#f5efe5;color:var(--brown);margin:.8rem 0}.portal-status.error{background:#f8e7e2;color:#8a382b}.portal-status:empty{display:none}.portal-list{display:grid;gap:.8rem}.portal-item{padding:1rem;border:1px solid var(--line);border-radius:12px;background:#fffdf8}.portal-item h4{margin:0 0 .3rem;font:1.15rem Georgia,serif}.portal-item small{color:var(--muted)}.portal-item button{margin-top:.6rem}.portal-hidden{display:none!important}.quiz-question{padding:1rem;border:1px solid var(--line);border-radius:12px;margin:.8rem 0;background:#fffdf8}.quiz-question label{display:block;padding:.35rem 0;font-weight:400}.quiz-feedback{padding:.8rem;border-radius:10px;margin:.6rem 0;background:#f0eadf}.portal-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.portal-tabs button{border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;background:transparent;color:var(--brown)}.portal-tabs button.active{background:var(--brown);color:white}
-\n</style>
+\n.resource-group{margin:1.2rem 0}.resource-group h4{margin:.6rem 0}.resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}.resource-card{border:1px solid var(--line);border-radius:12px;padding:.9rem;background:#fffdf8}.resource-card h5{font-size:1rem;margin:.35rem 0}.resource-card h5 a{color:var(--brown)}.resource-card p{font-size:.9rem;color:var(--muted);margin:.25rem 0}.resource-meta{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:700}
+</style>
 </head>
 <body>
 <header id="home">
@@ -133,11 +134,23 @@ document.getElementById('copy').addEventListener('click',async()=>{const t=docum
   }
 
   async function loadLessons() {
-    const {data, error} = await client.from("lessons").select("id,slug,title,month_number,day_number,summary,objectives,lesson_content,activity,resource_url").eq("published",true).order("month_number").order("day_number");
+    const {data, error} = await client.from("lessons").select("id,slug,title,month_number,day_number,summary,objectives,lesson_content,activity,resource_url,video_resources,website_resources,practice_resources").eq("published",true).order("month_number").order("day_number");
     if (error) { $("lessonList").textContent = "Could not load lessons: " + error.message; return; }
     if (!data?.length) { $("lessonList").textContent = "No lessons have been published yet. Check back soon."; return; }
     $("lessonList").innerHTML = data.map(l => `<article class="portal-item"><small>Month ${l.month_number}${l.day_number ? " · Day " + l.day_number : ""}</small><h4>${escapeHtml(l.title)}</h4><p>${escapeHtml(l.summary)}</p><button class="btn alt" type="button" data-lesson="${l.id}">Open learning guide</button></article>`).join("");
     $("lessonList").querySelectorAll("[data-lesson]").forEach(b => b.addEventListener("click", () => openLesson(data.find(l => l.id === b.dataset.lesson))));
+  }
+
+  function renderResourceGroup(title, resources, icon) {
+    if (!Array.isArray(resources) || !resources.length) return "";
+    return `<section class="resource-group"><h4>${icon} ${title}</h4><div class="resource-links">${resources.map(r => {
+      let href = "";
+      try { const parsed = new URL(r.url); if (parsed.protocol === "https:") href = parsed.href; } catch (_) {}
+      if (!href) return "";
+      const kind = r.type ? String(r.type).replace(/[^a-z0-9 -]/gi,"") : "resource";
+      const cost = r.free === true ? "Free" : (r.free === false ? "May require payment" : "Check access");
+      return `<article class="resource-card"><div class="resource-meta">${escapeHtml(kind)} · ${escapeHtml(cost)}</div><h5><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.title || "Open resource")} ↗</a></h5><p>${escapeHtml(r.description || "")}</p></article>`;
+    }).join("")}</div></section>`;
   }
 
   async function openLesson(lesson) {
@@ -145,7 +158,7 @@ document.getElementById('copy').addEventListener('click',async()=>{const t=docum
     const detail = $("lessonDetail");
     detail.classList.remove("portal-hidden");
     const objectives = Array.isArray(lesson.objectives) ? lesson.objectives : [];
-    detail.innerHTML = `<div class="portal-item"><small>Guided lesson</small><h3>${escapeHtml(lesson.title)}</h3><h4>By the end, you should be able to:</h4><ul>${objectives.map(o => "<li>"+escapeHtml(o)+"</li>").join("")}</ul><h4>Lesson guide</h4><p style="white-space:pre-line">${escapeHtml(lesson.lesson_content)}</p><h4>Try this activity</h4><p style="white-space:pre-line">${escapeHtml(lesson.activity)}</p>${lesson.resource_url ? '<p><a target="_blank" rel="noopener" href="'+escapeHtml(lesson.resource_url)+'">Open the recommended resource ↗</a></p>' : ""}<button class="btn" id="completeLessonBtn" type="button">Mark lesson complete</button><div id="lessonQuizArea"></div></div>`;
+    detail.innerHTML = `<div class="portal-item"><small>Guided lesson</small><h3>${escapeHtml(lesson.title)}</h3><h4>By the end, you should be able to:</h4><ul>${objectives.map(o => "<li>"+escapeHtml(o)+"</li>").join("")}</ul><h4>Lesson guide</h4><p style="white-space:pre-line">${escapeHtml(lesson.lesson_content)}</p><h4>Try this activity</h4><p style="white-space:pre-line">${escapeHtml(lesson.activity)}</p>${renderResourceGroup("Watch these lessons", lesson.video_resources, "▶")} ${renderResourceGroup("Read and explore", lesson.website_resources, "↗")} ${renderResourceGroup("Try these tools", lesson.practice_resources, "✦")} ${lesson.resource_url && /^https:\/\//i.test(lesson.resource_url) ? '<p><a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(lesson.resource_url)+'">Open the recommended resource ↗</a></p>' : ""}<button class="btn" id="completeLessonBtn" type="button">Mark lesson complete</button><div id="lessonQuizArea"></div></div>`;
     $("completeLessonBtn").addEventListener("click", async () => {
       const {error} = await client.from("lesson_progress").upsert({user_id:currentUser.id,lesson_id:lesson.id,status:"completed",updated_at:new Date().toISOString()},{onConflict:"user_id,lesson_id"});
       status(error ? "Could not save progress: "+error.message : "Lesson marked complete. Well done!");
