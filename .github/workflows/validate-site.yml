@@ -1,0 +1,99 @@
+name: Validate 365 Days of Becoming
+
+on:
+  push:
+    branches: ["frontend-upgrade"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check HTML structure and required features
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path("index.html").read_text(encoding="utf-8")
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = []
+                  self.hrefs = []
+                  self.scripts = 0
+                  self.script_closes = 0
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      self.ids.append(attrs["id"])
+                  if tag == "a" and attrs.get("href", "").startswith("#"):
+                      self.hrefs.append(attrs["href"][1:])
+                  if tag == "script":
+                      self.scripts += 1
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.script_closes += 1
+
+          audit = Audit()
+          audit.feed(source)
+          duplicates = sorted({x for x in audit.ids if audit.ids.count(x) > 1})
+          missing_anchors = sorted(set(audit.hrefs) - set(audit.ids))
+          required = [
+              "home", "roadmap", "spanish", "weekly", "checkForm",
+              "signupForm", "loginForm", "lessonList", "messageForm",
+              "adminMessages", "portalStatus"
+          ]
+          missing_features = [x for x in required if x not in audit.ids]
+
+          if duplicates:
+              print("Duplicate HTML IDs:", duplicates)
+              sys.exit(1)
+          if missing_anchors:
+              print("Broken in-page links:", missing_anchors)
+              sys.exit(1)
+          if missing_features:
+              print("Missing required elements:", missing_features)
+              sys.exit(1)
+          if audit.scripts != audit.script_closes:
+              print("Unbalanced script tags")
+              sys.exit(1)
+          if not source.rstrip().endswith("</html>"):
+              print("HTML document does not end with </html>")
+              sys.exit(1)
+
+          print(f"HTML audit passed: {len(audit.ids)} unique IDs, {audit.scripts} script blocks.")
+          PY
+
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script\\b(?![^>]*\\bsrc=)[^>]*>(.*?)</script\\s*>', source, flags=re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline JavaScript blocks found.")
+          for index, script in enumerate(scripts, start=1):
+              Path(f"/tmp/inline-{index}.js").write_text(script, encoding="utf-8")
+          print(f"Extracted {len(scripts)} inline JavaScript blocks.")
+          PY
+          for file in /tmp/inline-*.js; do
+            node --check "$file"
+          done
