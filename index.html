@@ -20,19 +20,170 @@ section{padding:5rem 0}.section-head{text-align:center;max-width:680px;margin:0 
 
 /* Member learning portal */
 .portal{background:#eee5d8}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.portal-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.2rem}.portal-card h3{font:1.35rem Georgia,serif;margin:.2rem 0 .6rem}.portal-card p{color:var(--muted)}.portal-form{display:grid;gap:.8rem}.portal-form label{font-weight:650;font-size:.9rem}.portal-form input,.portal-form textarea{display:block;width:100%;padding:.8rem;border:1px solid var(--line);border-radius:10px;margin-top:.3rem;font:inherit}.portal-form textarea{min-height:110px}.portal-status{padding:.8rem 1rem;border-radius:10px;background:#f5efe5;color:var(--brown);margin:.8rem 0}.portal-status.error{background:#f8e7e2;color:#8a382b}.portal-status:empty{display:none}.portal-list{display:grid;gap:.8rem}.portal-item{padding:1rem;border:1px solid var(--line);border-radius:12px;background:#fffdf8}.portal-item h4{margin:0 0 .3rem;font:1.15rem Georgia,serif}.portal-item small{color:var(--muted)}.portal-item button{margin-top:.6rem}.portal-hidden{display:none!important}.quiz-question{padding:1rem;border:1px solid var(--line);border-radius:12px;margin:.8rem 0;background:#fffdf8}.quiz-question label{display:block;padding:.35rem 0;font-weight:400}.quiz-feedback{padding:.8rem;border-radius:10px;margin:.6rem 0;background:#f0eadf}.portal-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.portal-tabs button{border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;background:transparent;color:var(--brown)}.portal-tabs button.active{background:var(--brown);color:white}
-\n.resource-group{margin:1.2rem 0}.resource-group h4{margin:.6rem 0}.resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}.resource-card{border:1px solid var(--line);border-radius:12px;padding:.9rem;background:#fffdf8}.resource-card h5{font-size:1rem;margin:.35rem 0}.resource-card h5 a{color:var(--brown)}.resource-card p{font-size:.9rem;color:var(--muted);margin:.25rem 0}.resource-meta{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:700}
+
+.resource-group{margin:1.2rem 0}.resource-group h4{margin:.6rem 0}.resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}.resource-card{border:1px solid var(--line);border-radius:12px;padding:.9rem;background:#fffdf8}.resource-card h5{font-size:1rem;margin:.35rem 0}.resource-card h5 a{color:var(--brown)}.resource-card p{font-size:.9rem;color:var(--muted);margin:.25rem 0}.resource-meta{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:700}
+
+/* 2027 visual system: a field guide for a year of becoming */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+:root{
+  --cream:#f2eddf;
+  --paper:#fffdf6;
+  --ink:#24372f;
+  --muted:#657168;
+  --brown:#30483c;
+  --clay:#a86148;
+  --gold:#bd9650;
+  --line:#dcd6c6;
+  --sage:#7d8b78;
+}
+html{scroll-padding-top:5.5rem}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--cream)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--gold);outline-offset:3px
+}
+.site-nav{position:sticky;top:0;z-index:20;background:rgba(242,237,223,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;letter-spacing:-.03em}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;font:600 .82rem 'DM Sans',sans-serif;color:var(--brown)}
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-links a,.nav-join{font-size:.9rem;text-decoration:none;font-weight:600}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--clay)}
+.nav-join{padding:.65rem 1rem;border:1px solid var(--brown);border-radius:3px;color:var(--brown)}
+.hero{min-height:690px;display:flex;align-items:center;text-align:left;padding:5rem 0 6rem;background:var(--cream);position:relative;overflow:hidden}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:4rem}
+.hero-copy{max-width:690px}
+.hero-kicker{font-size:.9rem;color:var(--clay);font-weight:700;letter-spacing:.02em;margin:0 0 1.3rem}
+.hero h1{font:500 clamp(3.2rem,7vw,6.6rem)/.99 'Fraunces',Georgia,serif;letter-spacing:-.055em;max-width:760px;margin:0 0 1.4rem}
+.hero h1 em{font-style:normal;color:var(--brown);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.12em}
+.hero-tagline{font:500 clamp(1.25rem,2.4vw,1.65rem)/1.35 'Fraunces',Georgia,serif;margin:0 0 .7rem;color:var(--brown)}
+.hero-description{max-width:560px;color:var(--muted);font-size:1.05rem;line-height:1.8;margin:0}
+.hero-actions{justify-content:flex-start;margin-top:2rem}
+.hero-footnote{font-size:.82rem;color:var(--muted);margin:1.4rem 0 0}
+.hero .btn{border-radius:3px;background:var(--brown);border-color:var(--brown);box-shadow:none}
+.hero .btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px #24372f20}
+.hero .btn.alt{background:transparent;color:var(--brown)}
+.hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;position:relative}
+.atlas-orbit{width:min(360px,78vw);aspect-ratio:1;border:1px solid #c8b98f;border-radius:50%;position:relative;display:grid;place-items:center}
+.atlas-orbit:before,.atlas-orbit:after{content:"";position:absolute;border:1px solid #d7cdb6;border-radius:50%;inset:28px}
+.atlas-orbit:after{inset:58px;border-style:dashed;opacity:.8}
+.orbit-core{width:47%;aspect-ratio:1;border-radius:50%;background:var(--brown);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;position:relative;z-index:2;box-shadow:0 0 0 12px #f2eddf,0 0 0 13px #bd9650}
+.orbit-core strong{font:600 clamp(2rem,4vw,3rem)/1 'Fraunces',Georgia,serif}
+.orbit-core span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#e7dfce}
+.orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--clay);border:3px solid var(--cream);z-index:3}
+.dot-1{top:5%;left:48%}.dot-2{top:10%;right:20%}.dot-3{top:29%;right:4%}
+.dot-4{top:49%;right:0}.dot-5{bottom:22%;right:10%}.dot-6{bottom:6%;right:31%}
+.dot-7{bottom:4%;left:47%}.dot-8{bottom:13%;left:18%}.dot-9{bottom:34%;left:3%}
+.dot-10{top:43%;left:0}.dot-11{top:20%;left:9%}.dot-12{top:7%;left:27%}
+.atlas-caption{text-align:center;font:500 1.15rem/1.5 'Fraunces',Georgia,serif;color:var(--muted);margin:1.6rem 0 0}
+.atlas-caption strong{color:var(--brown);font-weight:600}
+section{scroll-margin-top:5.5rem}
+section:not(.portal){padding:5.5rem 0}
+.section-head{text-align:left;max-width:720px;margin:0 0 2.2rem}
+.eyebrow{font-family:'DM Sans',sans-serif;letter-spacing:.02em;text-transform:none;font-size:.88rem;color:var(--clay)}
+.section-head h2{font:500 clamp(2.2rem,4.6vw,3.8rem)/1.08 'Fraunces',Georgia,serif;letter-spacing:-.035em;margin:.45rem 0 .7rem;color:var(--ink)}
+.section-head p{max-width:620px;line-height:1.8;color:var(--muted);margin:0}
+#roadmap{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.months{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2rem}
+.month{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:1.15rem .25rem;text-align:left;box-shadow:none;transform:none}
+.month:hover,.month[aria-expanded=true]{border-color:var(--gold);background:transparent;box-shadow:none;transform:none}
+.month b{font:600 1.35rem/1.25 'Fraunces',Georgia,serif;color:var(--brown)}
+.month small{display:block;font-size:.88rem;margin-top:.3rem;color:var(--muted)}
+.detail{font-size:.9rem;line-height:1.7;color:var(--ink)}
+#spanish{background:#e7e6d9}
+#spanish .panel{max-width:760px;background:transparent;border:0;border-left:3px solid var(--gold);border-radius:0;box-shadow:none;padding:1rem 0 1rem 2rem}
+.phrase{font:500 clamp(1.8rem,4vw,3rem)/1.2 'Fraunces',Georgia,serif;color:var(--brown)}
+#weekly{background:var(--cream)}
+.week{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.day{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:1.15rem .2rem}
+.day strong{font-weight:700;color:var(--brown)}
+.day p{line-height:1.7}
+#checkin .panel{max-width:850px;border-radius:4px;box-shadow:none}
+.form-grid input,.form-grid select,.form-grid textarea{border-radius:3px}
+.portal{background:#e5e8df}
+.portal .section-head{margin-bottom:2rem}
+.portal-card{border-radius:4px;box-shadow:none}
+.portal-item{border-radius:3px}
+.portal-tabs button{border-radius:3px}
+.portal-tabs button.active{background:var(--brown)}
+.portal-form input,.portal-form textarea{border-radius:3px}
+.portal .btn{border-radius:3px}
+footer{background:var(--brown);color:var(--paper)}
+footer a{color:#f0d8a8}
+.note{line-height:1.6}
+@media(max-width:800px){
+  .hero{min-height:auto;padding:4rem 0}
+  .hero-layout{grid-template-columns:1fr;gap:2.5rem}
+  .hero-art{min-height:320px}
+  .atlas-orbit{width:min(300px,70vw)}
+  .nav-inner{min-height:68px;flex-wrap:wrap;padding-top:.65rem;padding-bottom:.65rem}
+  .nav-links{order:3;width:100%;justify-content:center;gap:1.2rem;padding:.2rem 0}
+  .nav-join{font-size:.8rem}
+  .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .nav-inner{gap:.6rem}
+  .brand{font-size:.9rem}
+  .brand-mark{width:32px;height:32px}
+  .nav-links{justify-content:space-between;gap:.5rem}
+  .nav-links a{font-size:.82rem}
+  .nav-join{padding:.5rem .65rem;font-size:.76rem}
+  .hero h1{font-size:clamp(3rem,15vw,4.6rem)}
+  .hero-actions{align-items:stretch;flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .months,.week{grid-template-columns:1fr}
+  section:not(.portal){padding:4rem 0}
+  #spanish .panel{padding-left:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .btn:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
-<header id="home">
- <div>
-  <div class="sun" aria-hidden="true"></div>
-  <div class="eyebrow">A year of intentional growth · 2027</div>
-  <h1>365 Days of <span>Becoming</span></h1>
-  <p class="lead">One year. One journey. Endless possibilities.</p>
-  <p class="support">Learn • Grow • Explore • Become</p>
-  <div class="actions"><a class="btn" href="#roadmap">Explore the journey</a><a class="btn alt" href="https://whatsapp.com/channel/0029VbEQ2o8HgZWhvsp9BG2I" target="_blank" rel="noopener">Join our WhatsApp channel ↗</a></div>
- </div>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner wrap">
+    <a class="brand" href="#home" aria-label="365 Days of Becoming home">
+      <span class="brand-mark" aria-hidden="true">365</span>
+      <span>Days of Becoming</span>
+    </a>
+    <div class="nav-links">
+      <a href="#roadmap">The year</a>
+      <a href="#spanish">Spanish</a>
+      <a href="#learning-portal">Learning space</a>
+    </div>
+    <a class="nav-join" href="https://whatsapp.com/channel/0029VbEQ2o8HgZWhvsp9BG2I" target="_blank" rel="noopener noreferrer">Join the community</a>
+  </div>
+</nav>
+<header id="home" class="hero">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <p class="hero-kicker">A year of intentional growth · 2027</p>
+      <h1>Make room for what you can <em>become.</em></h1>
+      <p class="hero-tagline">One year. One journey. Endless possibilities.</p>
+      <p class="hero-description">A welcoming space to learn useful skills, explore new ideas, build confidence and make steady progress — one day at a time.</p>
+      <div class="actions hero-actions">
+        <a class="btn" href="#roadmap">Explore the year</a>
+        <a class="btn alt" href="https://whatsapp.com/channel/0029VbEQ2o8HgZWhvsp9BG2I" target="_blank" rel="noopener noreferrer">Join the WhatsApp community</a>
+      </div>
+      <p class="hero-footnote">Start anywhere. Go at your own pace. Everyone is welcome.</p>
+    </div>
+    <div class="hero-art" aria-label="A visual guide to twelve months of growth">
+      <div class="atlas-orbit" aria-hidden="true">
+        <span class="orbit-dot dot-1"></span><span class="orbit-dot dot-2"></span>
+        <span class="orbit-dot dot-3"></span><span class="orbit-dot dot-4"></span>
+        <span class="orbit-dot dot-5"></span><span class="orbit-dot dot-6"></span>
+        <span class="orbit-dot dot-7"></span><span class="orbit-dot dot-8"></span>
+        <span class="orbit-dot dot-9"></span><span class="orbit-dot dot-10"></span>
+        <span class="orbit-dot dot-11"></span><span class="orbit-dot dot-12"></span>
+        <div class="orbit-core"><strong>2027</strong><span>12 months</span><span>365 days</span></div>
+      </div>
+      <p class="atlas-caption">A year is not a race.<br><strong>It is a place to begin.</strong></p>
+    </div>
+  </div>
 </header>
 <main>
 <section id="roadmap"><div class="wrap"><div class="section-head"><div class="eyebrow">The big picture</div><h2>12 months. 12 opportunities.</h2><p>Choose a month to discover its focus and a practical outcome to work towards. Start where you are; progress matters more than perfection.</p></div><div class="months" id="months"></div></div></section>
@@ -67,7 +218,8 @@ section{padding:5rem 0}.section-head{text-align:center;max-width:680px;margin:0 
    <div id="adminTab" class="portal-card portal-hidden"><h3>Private member inbox</h3><p>Only accounts assigned the admin role can view this inbox.</p><div id="adminMessages" class="portal-list">Loading inbox…</div></div>
   </div>
  </div>
-</section>\n</main>
+</section>
+</main>
 <footer><p><strong>365 Days of Becoming</strong></p><p>One year. One journey. Endless possibilities.</p><p><a href="https://whatsapp.com/channel/0029VbEQ2o8HgZWhvsp9BG2I" target="_blank" rel="noopener">Join the WhatsApp channel</a></p><p class="note">Made for curious minds and everyday progress.</p></footer>
 <script>
 const months=[
